@@ -1,91 +1,82 @@
-# My Project
-Description
+# MyProject
 
-## Python Environment
+Project description.
+
+## Setup & Environment
+
+### Clone repository (including `scripts` submodule)
+```bash
+git clone --recurse-submodules <repo-url>
+```
+
+### Initialize a new project from template
+```bash
+python scripts/init_project.py <new_package_name>
+```
+
 ### Linux
-#### To create the python envirnoment:
+Create and activate the virtual environment:
 ```bash
-$ source ./scripts/create_python_venv_linux.sh
+source ./scripts/create_python_venv_linux.sh
 ```
-
-#### To activate the python environment
+Activate an existing environment:
 ```bash
-$ source .linux_env/bin/activate
+source ./scripts/activate_linux_venv.sh
 ```
-or
+
+### Windows (PowerShell)
+Create and activate the virtual environment:
+```powershell
+.\scripts\create_python_venv_win.ps1
+```
+Activate an existing environment:
+```powershell
+.\scripts\activate_win_venv.ps1
+```
+
+## Usage
+
+After activating the virtual environment:
 ```bash
-$ source scripts/activate_linux_venv.sh
+python -m myproject
 ```
-
-#### To deactivate the python environment
+Or using the installed console entry point:
 ```bash
-$ deactivate
+my-app
 ```
 
-#### Run the program
-After the python env activation
+### Start with a specific language (Linux)
 ```bash
-$ python main.py
+LANG=it_IT.UTF-8 python -m myproject
+LANG=en_US.UTF-8 python -m myproject
 ```
 
-### Windows Powershell
-#### To create the python envirnoment:
-```shell
-$ .\scripts\create_python_venv_win.sh
+## Development
+
+### Linting & Formatting (Ruff)
+```bash
+ruff check .
+ruff format .
 ```
 
-#### To activate the python environment
-```shell
-$ .\scripta\activate_win_venv.ps1
+### Run Unit Tests (Pytest)
+```bash
+pytest
 ```
 
-#### To deactivate the python environment
-```shell
-$ deactivate
+### Translations (`gettext`)
+Extract translatable strings into `.po` files (Windows PowerShell):
+```powershell
+.\scripts\create_translation_files.ps1
+```
+Compile `.po` into `.mo`:
+```bash
+msgfmt files/locale/it_IT/LC_MESSAGES/main.po -o files/locale/it_IT/LC_MESSAGES/main.mo
+msgfmt files/locale/en_US/LC_MESSAGES/main.po -o files/locale/en_US/LC_MESSAGES/main.mo
 ```
 
-#### Run the program
-After the python env activation
-```shell
-$ python main.py
+## Build Windows Executable & Installer (Optional)
+```powershell
+.\scripts\create_exe.ps1
+python .\scripts\compile_installforge.py
 ```
-
-#### Create a Windows executable
-# TODO check on this
-```shell
-$ .\scriptas\create_exe.ps1
-```
-
-## Software Requirements
- - python 
- - pip python module
- - venv python module
-
-
-# How to use `MyProject`
-
-## TODO
-
-## Start the application with a different language in linux
- ```bash
- $ LANG=it_IT.UTF-8 python main.py
- $ LANG=en_US.UTF-8 python main.py 
- ```
-
-## Create .po translation file
- ```bash 
- $ xgettext main.py 
- ```
- This will create a `message.po` file in the root directory (if there are any message to translate).
-
- Rename this file in `main.po` and copy it in the language directory `files/locale/<LANG>/LC_MESSAGES`
-
-## Create .mo translation file from .po
- ```bash
- $ msgfmt files/locale/<LANG>/LC_MESSAGES/main.po -o files/locale/<LANG>/LC_MESSAGES/main.mo
- ```
-
- Example:
- ```bash
- $ msgfmt files/locale/it_IT/LC_MESSAGES/main.po -o files/locale/it_IT/LC_MESSAGES/main.mo
- ```

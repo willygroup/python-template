@@ -1,16 +1,14 @@
 # -*- mode: python ; coding: utf-8 -*-
 
-
 a = Analysis(
-    ['main.py'],
-    pathex=[],
+    ['src/myproject/cli.py'],
+    pathex=['src'],
     binaries=[],
-    datas=[('files','files')],
+    datas=[('files', 'files')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    #excludes=['tkinter','PyQt6','PySide6','PySide2', 'matplotlib','xlrd', 'xlwt', 'xlsxwriter', 'openpyxl', 'pyxlsb','scipy','test'],
     excludes=[],
     noarchive=False,
     optimize=0,
@@ -23,7 +21,6 @@ exe = EXE(
     [],
     exclude_binaries=True,
     name='my-app',
-    #icon='files\\images\\icon.ico',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -35,14 +32,6 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
 )
-
-
-
-a.binaries = a.binaries - TOC([
-    ('tcl85.dll', None, None),
-    ('tk85.dll', None, None),
-    ('_tkinter', None, None)
-])
 
 coll = COLLECT(
     exe,
