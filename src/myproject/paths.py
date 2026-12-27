@@ -4,7 +4,7 @@ from pathlib import Path
 
 class Paths:
     if getattr(sys, "frozen", False):
-        base = Path(sys._MEIPASS)  # type: ignore[attr-defined]
+        base = Path(sys._MEIPASS)  # type: ignore[attr-defined] # pylint: disable=protected-access
     else:
         # Risale da src/myproject/paths.py alla root del progetto
         base = Path(__file__).resolve().parents[2]

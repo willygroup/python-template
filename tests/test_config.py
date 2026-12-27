@@ -1,21 +1,27 @@
+import unittest
 from pathlib import Path
-
-import pytest
+from tempfile import TemporaryDirectory
 
 from myproject.config import Config
 from myproject.paths import Paths
 
 
-def test_default_config_creation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    original_base = Paths.base
-    Paths.init(tmp_path)
+class TestConfig(unittest.TestCase):
+    def test_default_config_creation(self) -> None:
+        original_base = Paths.base
+        with TemporaryDirectory() as tmp_dir:
+            tmp_path = Path(tmp_dir)
+            Paths.init(tmp_path)
+            try:
+                cfg = Config()
 
-    try:
-        cfg = Config()
+                self.assertTrue((tmp_path / "files" / "config.json").exists())
+                self.assertEqual(cfg.data.language, "en")
+                self.assertEqual(cfg.data.datas.data1, 100)
+                self.assertEqual(cfg.data.datas.data2, 200)
+            finally:
+                Paths.init(original_base)
 
-        assert (tmp_path / "files" / "config.json").exists()
-        assert cfg.data.language == "en"
-        assert cfg.data.datas.data1 == 100
-        assert cfg.data.datas.data2 == 200
-    finally:
-        Paths.init(original_base)
+
+if __name__ == "__main__":
+    unittest.main()
